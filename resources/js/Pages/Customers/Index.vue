@@ -19,6 +19,7 @@ defineProps({
             <th>Name</th>
             <th>Email</th>
             <th>Phone</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -27,6 +28,11 @@ defineProps({
             <td>{{ customer.name }}</td>
             <td>{{ customer.email }}</td>
             <td>{{ customer.phone }}</td>
+            <td>
+              <Link :href="`/customers/${customer.id}/edit`">Edit</Link>
+                |
+                <Link :href="`/customers/${customer.id}`" method="delete" as="button" class="text-red-600">Delete</Link>
+            </td>
           </tr>
         </tbody>
       </table>

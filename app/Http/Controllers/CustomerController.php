@@ -29,4 +29,30 @@ class CustomerController extends Controller
 
         return redirect()->route('customers.index')->with('success', 'Customer created successfully.');
     }
+
+    public function edit($id){
+        $customer = Customer::findOrFail($id);
+        return inertia("Customers/Edit", [
+            "customer"=> $customer
+        ]);
+    }
+
+    public function update(Request $request, $id){
+        $customer = Customer::findOrFail($id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:customers,email,'.$customer->id,
+            'phone' => 'required|string|max:20',
+        ]);
+
+        $customer->update($validated);
+
+        return redirect()->route('customers.index')->with('success', 'Customer updated successfully.');
+    }
+
+    public function destroy(Customer $customer){
+        $customer->delete();
+        return redirect()->route('customers.index')->with('success', 'Customer deleted successfully.');
+    }
 }
