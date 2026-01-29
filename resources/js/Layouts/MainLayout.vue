@@ -9,8 +9,8 @@ import { Link } from '@inertiajs/vue3';
         <nav>
             <div class="logo">My CRM</div>
             <div class="links">
-                <Link href="/">Home</Link>
-                <Link href="/customers">Customers</Link>
+                <Link href="/"  :class="{active : $page.url === '/'}">Home</Link>
+                <Link href="/customers"  :class="{active : $page.url === '/customers'}">Customers</Link>
             </div>
         </nav>
 
@@ -50,5 +50,10 @@ nav {
     padding: 10px;
     margin: 10px;
     border-radius: 4px;
+}
+
+.active {
+    font-weight: bold;
+    border-bottom: #11df41 2px solid;
 }
 </style>
