@@ -1,0 +1,1 @@
+Laravel - Vue using Inertia.js Module
