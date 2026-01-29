@@ -13,6 +13,8 @@ class HomeController extends Controller
             "role"=> "Admin"
         ];
 
+        session()->flash('error', 'Login Failed');
+
         return inertia("Home", [
             "user" => $user,
             "title" => "Customer Manager Dashboard"
