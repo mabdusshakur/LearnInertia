@@ -31,7 +31,7 @@ defineProps({
             <td>
               <Link :href="`/customers/${customer.id}/edit`">Edit</Link>
                 |
-                <Link :href="`/customers/${customer.id}`" method="delete" as="button" class="text-red-600">Delete</Link>
+                <Link :href="`/customers/${customer.id}`" preserve-scroll method="delete" as="button" class="text-red-600">Delete</Link>
             </td>
           </tr>
         </tbody>

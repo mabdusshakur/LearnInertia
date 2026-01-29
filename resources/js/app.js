@@ -16,4 +16,8 @@ createInertiaApp({
             .use(plugin)
             .mount(el)
     },
+
+    progress: {
+        color: '#ff7300',
+    }
 })

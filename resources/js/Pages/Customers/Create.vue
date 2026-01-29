@@ -35,7 +35,7 @@ function submit() {
       <div v-if="form.errors.phone" class="error">{{ form.errors.phone }}</div>
     </div>
 
-    <button type="submit">Create Customer</button>
+    <button type="submit" :disabled="form.processing">Create Customer</button>
   </form>
 </template>
 
