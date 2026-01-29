@@ -13,4 +13,20 @@ class CustomerController extends Controller
             "customers"=> $customers
         ]);
     }
+
+    public function create() {
+        return inertia("Customers/Create");
+    }
+
+    public function store(Request $request){
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:customers,email',
+            'phone' => 'required|string|max:20',
+        ]);
+
+        Customer::create($validated);
+
+        return redirect()->route('customers.index')->with('success', 'Customer created successfully.');
+    }
 }

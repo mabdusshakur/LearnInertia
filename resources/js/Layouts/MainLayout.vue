@@ -1,11 +1,16 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+
+</script>
+
 <template>
     <div class="app-layout">
         <!-- Navigation Bar -->
         <nav>
             <div class="logo">My CRM</div>
             <div class="links">
-                <a href="/">Home</a>
-                <a href="/customers">Customers</a>
+                <Link href="/">Home</Link>
+                <Link href="/customers">Customers</Link>
             </div>
         </nav>
 
